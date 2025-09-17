@@ -1,40 +1,55 @@
 package domain;
-import java.util.Scanner;
-import java.util.UUID;
 
 public class Hotel {
-    Scanner input = new Scanner(System.in);
-    private final UUID indentifier;
-    private String name ;
-    private String adress;
-    private String note;
-    private int nbrChembre;
+    private String hotelId;
+    private String name;
+    private String address;
+    private int availableRooms;
+    private double rating;
 
-    Hotel(UUID indentifier, String name, String adress, String note, int nbrChembre){
-        this.indentifier = UUID.randomUUID();
+    public Hotel(String hotelId, String name, String address, int availableRooms, double rating) {
+        this.hotelId = hotelId;
         this.name = name;
-        this.adress = adress;
-        this.note = note;
-        this.nbrChembre = nbrChembre;
+        this.address = address;
+        this.availableRooms = availableRooms;
+        this.rating = rating;
     }
-       public UUID getIdenttifier() {
-        return indentifier;
+
+    public String getHotelId() {
+        return hotelId;
     }
 
     public String getName() {
         return name;
     }
 
-    public String getAdress() {
-        return adress;
-    }
-    public String getNote(){
-        return note;
+    public String getAddress() {
+        return address;
     }
 
-    public int getNbrChembere() {
-        return nbrChembre;
+    public int getAvailableRooms() {
+        return availableRooms;
     }
 
-    
+    public double getRating() {
+        return rating;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setAvailableRooms(int availableRooms) {
+        this.availableRooms = availableRooms;
+    }
+
+    @Override
+    public String toString() {
+        return "Hotel{" + "id='" + hotelId + "', name='" + name + "', rooms=" + availableRooms + ", rating=" + rating
+                + "}";
+    }
 }

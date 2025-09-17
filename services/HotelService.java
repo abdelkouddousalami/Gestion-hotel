@@ -1,12 +1,46 @@
 package services;
 
-import java.util.Scanner;
+import domain.Hotel;
+import repositories.HotelRepository;
 
-import repositories.impl.InMemoryHotelRepository;
+import java.util.List;
+import java.util.Optional;
 
 public class HotelService {
-    InMemoryHotelRepository inMemoryHotel = new InMemoryHotelRepository();
-    public void addHotel(Scanner input){
-        
+    private final HotelRepository hotelRepository;
+
+    public HotelService(HotelRepository hotelRepository) {
+        this.hotelRepository = hotelRepository;
+    }
+
+    public Hotel createHotel(String id, String name, String address, int availableRooms, double rating) {
+        if (availableRooms <= 0)
+            throw new IllegalArgumentException("Number of rooms must be positive.");
+        Hotel hotel = new Hotel(id, name, address, availableRooms, rating);
+        hotelRepository.save(hotel);
+        return hotel;
+    }
+
+    public void updateHotel(String id, String newName, String newAddress, int newRooms) {
+        Optional<Hotel> opt = hotelRepository.findById(id);
+        if (opt.isEmpty())
+            throw new IllegalArgumentException("Hotel not found.");
+        Hotel hotel = opt.get();
+        hotel.setName(newName);
+        hotel.setAddress(newAddress);
+        hotel.setAvailableRooms(newRooms);
+        hotelRepository.update(hotel);
+    }
+
+    public void deleteHotel(String id) {
+        hotelRepository.delete(id);
+    }
+
+    public List<Hotel> listHotels() {
+        return hotelRepository.findAll();
+    }
+
+    public List<Hotel> listAvailableHotels() {
+        return hotelRepository.findAvailable();
     }
 }

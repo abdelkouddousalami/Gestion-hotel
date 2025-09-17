@@ -1,27 +1,46 @@
 package domain;
 
+import java.util.UUID;
+
 public class Client {
-    private String name;
-    private String lastname;
+    private UUID id;
+    private String fullName;
     private String email;
     private String password;
-    Client(String name, String lastname, String email, String password){
-        this.name = name;
-        this.lastname = lastname;
+
+    public Client(UUID id, String fullName, String email, String password) {
+        this.id = id;
+        this.fullName = fullName;
         this.email = email;
         this.password = password;
     }
-    public String getName(){
-        return name;
+
+    public UUID getId() {
+        return id;
     }
-    public String getLastname(){
-        return lastname;
+
+    public String getFullName() {
+        return fullName;
     }
-    public String getEmail(){
+
+    public String getEmail() {
         return email;
     }
-    public String getPassword(){
+
+    public String getPassword() {
         return password;
     }
-    
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    @Override
+    public String toString() {
+        return "Client{" + "id=" + id + ", fullName='" + fullName + "', email='" + email + "'}";
+    }
 }
