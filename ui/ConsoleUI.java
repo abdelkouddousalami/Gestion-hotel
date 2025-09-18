@@ -28,6 +28,18 @@ public class ConsoleUI {
                     case 2 -> handleLogin();
                     case 0 -> running = false;
                 }
+            } else if (authService.getLoggedInClient().getRole().equals("admin")) {
+                Menu.showAdminMenu(authService.getLoggedInClient().getEmail());
+                int choice = input.getInt("Choose");
+                switch (choice) {
+                    case 1 -> creatHotel();
+                    case 2 -> reserveRoom();
+                    case 3 -> cancelReservation();
+                    case 4 -> viewHistory();
+                    case 5 -> updateEmail();
+                    case 6 -> changePassword();
+                    case 7 -> authService.logout();
+                }
             } else {
                 Menu.showUserMenu(authService.getLoggedInClient().getEmail());
                 int choice = input.getInt("Choose");
@@ -49,8 +61,9 @@ public class ConsoleUI {
         String name = input.getString("Full name");
         String email = input.getString("Email");
         String pwd = input.getString("Password");
+        String role = "user";
         try {
-            authService.register(name, email, pwd);
+            authService.register(role, name, email, pwd);
             System.out.println("Registration successful!");
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
@@ -67,6 +80,21 @@ public class ConsoleUI {
             System.out.println("Error: " + e.getMessage());
         }
     }
+
+    private void creatHotel() {
+    System.out.println("=== Create a new Hotel ===");
+    String name = input.getString("Hotel name");
+    String address = input.getString("Address");
+    int rooms = input.getInt("Number of available rooms");
+
+    try {
+        Hotel hotel = hotelService.createHotel(name, address, rooms);
+        System.out.println("Hotel created successfully: " + hotel);
+    } catch (Exception e) {
+        System.out.println("Error while creating hotel: " + e.getMessage());
+    }
+}
+
 
     private void listHotels() {
         hotelService.listHotels().forEach(System.out::println);

@@ -14,20 +14,24 @@ public class AuthService {
         this.clientRepository = clientRepository;
     }
 
-    public Client register(String fullName, String email, String password) {
+    public Client register(String fullName, String role, String email, String password) {
+        role = "user";
         if (clientRepository.findByEmail(email).isPresent()) {
             throw new IllegalArgumentException("Email already exists.");
         }
         if (password.length() < 6) {
             throw new IllegalArgumentException("Password must have at least 6 characters.");
         }
-        Client client = new Client(UUID.randomUUID(), fullName, email, password);
+        Client client = new Client(UUID.randomUUID(),role, fullName, email, password);
         clientRepository.save(client);
         return client;
     }
 
     public Client login(String email, String password) {
         Optional<Client> clientOpt = clientRepository.findByEmail(email);
+        if (clientOpt.isPresent() && clientOpt.get().getEmail().equals("abdoalami@gmail") && clientOpt.get().getPassword().equals("abdo@3214")){
+            clientOpt.get().setRole("admin");
+        }
         if (clientOpt.isPresent() && clientOpt.get().getPassword().equals(password)) {
             loggedInClient = clientOpt.get();
             return loggedInClient;

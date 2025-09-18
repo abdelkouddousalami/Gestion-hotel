@@ -6,7 +6,6 @@ import java.util.*;
 
 public class InMemoryReservationRepository implements ReservationRepository {
     private final Map<UUID, Reservation> reservations = new HashMap<>();
-
     @Override
     public void save(Reservation reservation) {
         reservations.put(reservation.getId(), reservation);

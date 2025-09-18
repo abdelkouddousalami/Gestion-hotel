@@ -5,6 +5,7 @@ import repositories.HotelRepository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public class HotelService {
     private final HotelRepository hotelRepository;
@@ -13,9 +14,12 @@ public class HotelService {
         this.hotelRepository = hotelRepository;
     }
 
-    public Hotel createHotel(String id, String name, String address, int availableRooms, double rating) {
-        if (availableRooms <= 0)
+    public Hotel createHotel(String name, String address, int availableRooms) {
+        if (availableRooms <= 0) {
             throw new IllegalArgumentException("Number of rooms must be positive.");
+        }
+        String id = UUID.randomUUID().toString();
+        double rating = 0.0;
         Hotel hotel = new Hotel(id, name, address, availableRooms, rating);
         hotelRepository.save(hotel);
         return hotel;
